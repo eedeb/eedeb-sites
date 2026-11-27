@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timeline · eedeb.dev</title>
+<meta name="description" content="Every project Elliot DeBruin (eedeb) has built, from the first commit in August 2022 to today, with the AI events that happened along the way.">
+<meta name="theme-color" content="#070b11">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23090e14'/%3E%3Cg stroke='%2338b6ff' stroke-width='5' fill='none' stroke-linecap='round'%3E%3Cline x1='18' y1='18' x2='18' y2='82'/%3E%3Cline x1='18' y1='18' x2='42' y2='18'/%3E%3Cline x1='18' y1='50' x2='38' y2='50'/%3E%3Cline x1='18' y1='82' x2='42' y2='82'/%3E%3Cline x1='55' y1='18' x2='55' y2='82'/%3E%3Cline x1='55' y1='18' x2='68' y2='18'/%3E%3Cline x1='55' y1='82' x2='68' y2='82'/%3E%3Cpolyline points='68,18 82,18 90,30 90,70 82,82 68,82'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #070b11;
+  --bg2: #0a1018;
+  --surface: #0f1924;
+  --surface2: #132131;
+  --line: rgba(56, 182, 255, 0.13);
+  --line2: rgba(56, 182, 255, 0.26);
+  --band: rgba(154, 216, 255, 0.022);
+  --hair: rgba(127, 151, 176, 0.16);
+  --text: #e8f4ff;
+  --text2: #b9cbdd;
+  --muted: #7f97b0;
+  --blue: #38b6ff;
+  --cyan: #9ad8ff;
+  /* categorical, validated on --surface (dark): fixed order games, ai, voice, web, tools */
+  --c-games: #e85a7a;
+  --c-ai: #2a96dc;
+  --c-voice: #c28212;
+  --c-web: #9a6cf5;
+  --c-tools: #49a026;
+  --display: 'Syne', 'Trebuchet MS', system-ui, sans-serif;
+  --body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --label-w: 210px;
+  --row-h: 34px;
+}
+@media (max-width: 640px) { :root { --label-w: 124px; } }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); scrollbar-color: rgba(56,182,255,.4) transparent; scrollbar-width: thin; }
+body { background: var(--bg); color: var(--text); font-family: var(--body); line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+::selection { background: rgba(56,182,255,.3); color: #fff; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 6px; }
+a { color: inherit; }
+button { font: inherit; }
+
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 24px; }
+@media (max-width: 640px) { .wrap { padding: 0 16px; } }
+
+/* ── header ─────────────────────────────────────────────── */
+header.top { padding: 28px 0 0; }
+.back { font-family: var(--mono); font-size: 13px; color: var(--muted); text-decoration: none; }
+.back:hover { color: var(--blue); }
+h1 { font-family: var(--display); font-weight: 800; font-size: clamp(44px, 7.5vw, 84px); line-height: 1; letter-spacing: -0.02em; margin: 28px 0 16px; }
+h1 span { color: var(--blue); }
+.lede { color: var(--text2); max-width: 660px; font-size: 17px; }
+.stats { display: flex; flex-wrap: wrap; gap: 12px 40px; margin: 30px 0 0; }
+.stat b { display: block; font-family: var(--display); font-size: 32px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stat small { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* ── controls ───────────────────────────────────────────── */
+.controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 40px 0 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-size: 13px; font-weight: 500; color: var(--text2); background: var(--surface); border: 1px solid var(--line); border-radius: 99px; padding: 6px 12px 6px 10px; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; transition: border-color .2s, opacity .2s; }
+.chip:hover { border-color: var(--line2); }
+.chip .n { color: var(--muted); font-family: var(--mono); font-size: 11.5px; }
+.chip[aria-pressed="false"] { opacity: .42; }
+.chip[aria-pressed="false"] .sw { background: transparent !important; box-shadow: inset 0 0 0 1.5px var(--muted); }
+.sw { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.sw.evk { width: 2px; height: 13px; border-radius: 1px; background: var(--muted); }
+.sw.me { width: 2px; height: 13px; border-radius: 1px; background: var(--cyan); }
+.evsw { display: inline-flex; gap: 3px; }
+.seg { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 99px; padding: 3px; }
+.seg button { font: 500 12.5px var(--mono); color: var(--muted); background: none; border: 0; border-radius: 99px; padding: 4px 11px; cursor: pointer; transition: color .2s, background .2s; }
+.seg button:hover { color: var(--text); }
+.seg button[aria-pressed="true"] { background: var(--surface2); color: var(--text); box-shadow: inset 0 0 0 1px var(--line2); }
+@media (max-width: 640px) { .seg button { padding: 4px 8px; } }
+
+/* ── chart ──────────────────────────────────────────────── */
+.chart-shell { background: var(--bg2); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.chart { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
+.inner { position: relative; }
+.lane { display: flex; position: relative; }
+.corner { position: sticky; left: 0; z-index: 6; width: var(--label-w); flex: none; background: var(--bg2); border-right: 1px solid var(--line); font: 600 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 0 14px; display: flex; align-items: center; }
+.plot { position: relative; flex: 1; overflow: hidden; }
+
+.axis { height: 40px; border-bottom: 1px solid var(--line); }
+.tick { position: absolute; top: 0; bottom: 0; font: 400 10.5px var(--mono); color: var(--muted); padding: 13px 0 0 7px; white-space: nowrap; }
+.tick::before { content: ''; position: absolute; left: 0; bottom: 0; height: 6px; border-left: 1px solid var(--hair); }
+.tick.year { font: 700 15px var(--display); color: var(--text); padding-top: 10px; }
+.tick.year::before { top: 0; height: auto; border-left-color: var(--line2); }
+.today-tag { position: absolute; top: 11px; transform: translateX(-50%); font: 600 9.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--bg); background: var(--blue); padding: 1px 6px; border-radius: 99px; }
+
+.events { border-bottom: 1px solid var(--line); }
+.events .corner { align-items: flex-start; padding-top: 12px; }
+.ev { position: absolute; height: 20px; display: inline-flex; align-items: center; gap: 6px; font: 500 11.5px var(--body); color: var(--text2); white-space: nowrap; padding: 0 8px 0 0; cursor: default; }
+.ev::before { content: ''; width: 7px; height: 7px; flex: none; border-radius: 2px; transform: rotate(45deg); background: var(--muted); margin-left: -3.5px; }
+.ev.me { color: var(--text); font-weight: 600; }
+.ev.me::before { background: var(--cyan); box-shadow: 0 0 0 3px rgba(154,216,255,.14); }
+.ev.flip { flex-direction: row-reverse; padding: 0 0 0 8px; }
+.ev.flip::before { margin: 0 -3.5px 0 0; }
+.ev:hover, .ev:focus-visible { color: var(--text); }
+
+.rows { position: relative; overflow: clip; padding: 6px 0; }
+.bands { position: absolute; top: 0; bottom: 0; left: var(--label-w); pointer-events: none; }
+.band { position: absolute; top: 0; bottom: 0; background: var(--band); }
+.vline { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px solid var(--hair); transition: border-color .15s; }
+.vline.me { border-left-color: rgba(154,216,255,.28); }
+.vline.hl { border-left-color: rgba(154,216,255,.8); }
+.vline.today { border-left: 1.5px solid rgba(56,182,255,.55); }
+
+.row { display: flex; height: var(--row-h); cursor: pointer; position: relative; }
+.row .lab { position: sticky; left: 0; z-index: 4; width: var(--label-w); flex: none; background: var(--bg2); border-right: 1px solid var(--line); display: flex; align-items: center; gap: 9px; padding: 0 12px 0 14px; font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; transition: background .15s; }
+.lab .nm { overflow: hidden; text-overflow: ellipsis; }
+.lab .cm { margin-left: auto; font: 400 10.5px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .row .lab { font-size: 12px; padding-left: 10px; gap: 7px; } .lab .cm { display: none; } }
+.row:hover .lab, .row.sel .lab { background: var(--surface); }
+.row.hidden { display: none; }
+.row.out { display: none; }
+.trk { position: relative; flex: 1; transition: opacity .2s; }
+.bar { position: absolute; top: 50%; height: 18px; margin-top: -9px; border-radius: 9px; background: color-mix(in srgb, var(--c) 15%, transparent); border: 1px solid color-mix(in srgb, var(--c) 42%, transparent); transition: border-color .15s, background .15s; }
+.row:hover .bar, .row.sel .bar, .row:focus-visible .bar { border-color: var(--c); background: color-mix(in srgb, var(--c) 24%, transparent); }
+.wk { position: absolute; top: 50%; height: 10px; margin-top: -5px; border-radius: 2px; background: var(--c); }
+.row:focus-visible { outline: none; }
+.row:focus-visible .lab { box-shadow: inset 3px 0 0 var(--blue); }
+
+.chart-foot { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; padding: 12px 16px; border-top: 1px solid var(--line); font: 400 11.5px var(--mono); color: var(--muted); }
+.key { display: inline-flex; align-items: center; gap: 8px; }
+.key .kbar { width: 34px; height: 12px; border-radius: 6px; border: 1px solid rgba(127,151,176,.5); background: rgba(127,151,176,.12); position: relative; flex: none; }
+.key .kbar i { position: absolute; top: 2px; height: 6px; width: 4px; border-radius: 1px; background: var(--muted); }
+
+/* tooltip */
+.tip { position: fixed; z-index: 50; pointer-events: none; background: var(--surface2); border: 1px solid var(--line2); border-radius: 12px; padding: 12px 14px; width: max-content; max-width: 300px; box-shadow: 0 14px 40px rgba(0,0,0,.5); opacity: 0; transform: translateY(4px); transition: opacity .12s, transform .12s; font-size: 13px; }
+.tip.on { opacity: 1; transform: none; }
+.tip h4 { font: 700 15px var(--display); display: flex; align-items: center; gap: 8px; }
+.tip .meta { font: 400 11.5px var(--mono); color: var(--muted); margin-top: 2px; }
+.tip .wkline { margin-top: 6px; color: var(--text); font: 600 11.5px var(--mono); }
+.tip p { color: var(--text2); margin-top: 6px; line-height: 1.45; }
+
+/* ── project list ───────────────────────────────────────── */
+h2 { font-family: var(--display); font-size: clamp(30px, 4.5vw, 44px); font-weight: 700; margin: 88px 0 8px; letter-spacing: -0.01em; }
+.sub { color: var(--muted); margin-bottom: 30px; }
+.list { position: relative; padding-left: 30px; max-width: 920px; }
+.list::before { content: ''; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--line2), var(--line)); border-radius: 1px; }
+.yearmark { font: 800 26px var(--display); margin: 40px 0 16px -30px; padding-left: 30px; position: relative; }
+.yearmark:first-child { margin-top: 0; }
+.yearmark::before { content: ''; position: absolute; left: 0; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: var(--bg); border: 2px solid var(--blue); }
+.card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px 20px; margin-bottom: 14px; transition: border-color .3s, box-shadow .3s; scroll-margin-top: 24px; }
+@media (max-width: 640px) { .card { padding: 18px 16px; } }
+.card::before { content: ''; position: absolute; left: -29px; top: 29px; width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 3px var(--bg); }
+.card.flash { border-color: var(--c); box-shadow: 0 0 0 1px var(--c), 0 0 36px -10px var(--c); }
+.card.hidden, .evcard.hidden, .yearmark.hidden { display: none; }
+.card-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+.card h3 { font: 700 23px var(--display); letter-spacing: -0.005em; }
+.card .when { font: 400 12px var(--mono); color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.tag { font: 500 11px var(--mono); color: var(--text2); border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; display: inline-flex; align-items: center; gap: 6px; }
+.tag .sw { width: 8px; height: 8px; border-radius: 2px; }
+.tag.flag { color: var(--muted); border-style: dashed; }
+.card .lead { color: var(--text); font-size: 16.5px; font-weight: 500; margin-top: 14px; line-height: 1.5; }
+.card .body p { color: var(--text2); margin-top: 10px; font-size: 15px; line-height: 1.65; }
+.learned { margin-top: 16px; }
+.learned b { font: 600 10.5px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.learned ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.learned li { font-size: 13px; color: var(--text); background: var(--bg2); border: 1px solid var(--line); border-radius: 8px; padding: 3px 10px; }
+.card-f { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); font: 400 12px var(--mono); color: var(--muted); align-items: center; }
+.card-f a { color: var(--blue); text-decoration: none; }
+.card-f a:hover { text-decoration: underline; }
+.evcard { position: relative; margin: 8px 0 18px; display: grid; grid-template-columns: 96px 1fr; gap: 0 12px; }
+.evcard::before { content: ''; position: absolute; left: -26px; top: 8px; width: 7px; height: 7px; border-radius: 2px; transform: rotate(45deg); background: var(--muted); box-shadow: 0 0 0 3px var(--bg); }
+.evcard.me::before { background: var(--cyan); }
+.evcard .d { font: 400 12px var(--mono); color: var(--muted); padding-top: 2px; }
+.evcard .t { font-weight: 600; color: var(--text2); }
+.evcard.me .t { color: var(--cyan); }
+.evcard .n { grid-column: 2; color: var(--muted); font-size: 14px; }
+@media (max-width: 640px) { .evcard { grid-template-columns: 1fr; } .evcard .n { grid-column: 1; } }
+
+.notes { margin: 72px 0 56px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; max-width: 920px; }
+.notes p + p { margin-top: 8px; }
+.notes code { font-family: var(--mono); font-size: 12.5px; color: var(--text2); }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+@media (forced-colors: active) { .wk, .bar, .sw { forced-color-adjust: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="back" href="/">← eedeb.dev</a>
+    <h1>Time<span>line</span></h1>
+    <p class="lede">Everything I've built, from my first commit in August 2022 to today. Each bar runs from a project's first commit to its latest one, and the bright marks inside it are the weeks I actually worked on it.</p>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <div class="controls">
+    <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+    <div class="seg" id="years" role="group" aria-label="Zoom to a year"></div>
+  </div>
+
+  <div class="chart-shell">
+    <div class="chart" id="chart"><div class="inner" id="inner"></div></div>
+    <div class="chart-foot">
+      <span class="key"><span class="kbar"><i style="left:5px"></i><i style="left:12px;opacity:.5"></i><i style="left:23px"></i></span>first commit → latest · marks = weeks with commits</span>
+      <span class="key"><span class="sw evk"></span>world event</span>
+      <span class="key"><span class="sw evk" style="background:var(--cyan)"></span>my milestone</span>
+      <span>Click a bar to read about it</span>
+    </div>
+  </div>
+
+  <h2>The projects</h2>
+  <p class="sub">In the order I started them, with how each one worked and what it taught me.</p>
+  <div class="list" id="list"></div>
+
+  <div class="notes">
+    <p>Built from my GitHub history: every repository I own (public, private and archived), plus <code>spell</code> from my school account. UC37's four repos (<code>UC37software</code>, <code>UC37skills</code>, <code>UC37software-site</code>, <code>UC37-hotword</code>) count as one project. Dates are commit dates. Line counts are approximate and skip blank lines, data files and bundled libraries. Not counted: <code>Transferfiles</code>, <code>Home-web</code>, <code>Home-assistant</code> and <code>Home-AI</code> (storage repos), the profile repo <code>eedeb</code>, and <code>10-9code/Funny_Guy</code>, which is credited to a friend.</p>
+    <p id="gen"></p>
+  </div>
+</div>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script id="data" type="application/json">{"projects":[{"id":"UC37software","title":"UC37","cat":"voice","tags":["archived"],"summary":"My first real program: a voice assistant and task manager for Linux and the Raspberry Pi, with a personality.","details":["UC37 lived in a pygame window. You talked to it (Google speech recognition) or typed, and it answered out loud through pyttsx3 and espeak. It could open apps and websites, run and kill processes by voice, read the weather, tell jokes, play rock-paper-scissors, look up Bible verses, take a webcam photo and Google things for you. A Stats window showed CPU and RAM from psutil, and hid a small dodge game.","Its personality came from the \u201cmoodometer\u201d. Every keyword added numbers for moods (happy, chatty, neutral, angry, serious) to a list, and a random pick from that list set how it answered, with the last mood carried into the next turn. If it landed on angry, UC37 refused to do anything until you said sorry.","You could teach it without writing code. The Edit screen saved new phrases, commands, music and websites by rewriting two Python files (new_words.py and new_com.py) that UC37 imported. Three more repos grew around it: UC37 Skills, downloadable add-ons for Kasa smart plugs, a timer and voice typing; a Porcupine wake word (\u201cU-C-thirty-seven\u201d) that used wmctrl and xdotool to bring the window forward and press F10 on it; and a product website at uc37.mrpi314.com.","A Bash installer pulled in about 20 packages, ran a get-to-know-you survey, and added a menu entry and a UC37 command. In August 2023 everything was merged and renamed Jimbot."],"learned":["Python and Bash working together","speech recognition and text-to-speech","a pygame GUI and its event loop","saving data by writing Python files","plugins as separate scripts","wake-word detection with PyAudio","Linux installers and desktop entries"],"lines":1740,"facts":["4 repos","v1.0.5"],"langs":["Python","Shell","HTML"],"links":[{"repo":"eedeb/UC37software","public":true},{"repo":"eedeb/UC37skills","public":false},{"repo":"eedeb/UC37software-site","public":false},{"repo":"eedeb/UC37-hotword","public":false}],"first":"2022-08-15","last":"2023-09-25","commits":437,"weeks":[["2022-08-15",90],["2022-08-22",7],["2022-08-29",1],["2022-09-12",13],["2022-09-19",18],["2022-10-17",7],["2022-11-14",13],["2022-11-21",4],["2022-11-28",5],["2022-12-05",1],["2022-12-12",5],["2022-12-19",3],["2022-12-26",42],["2023-01-02",9],["2023-01-09",3],["2023-01-16",10],["2023-01-23",2],["2023-01-30",16],["2023-02-06",10],["2023-02-13",35],["2023-02-20",8],["2023-02-27",39],["2023-03-06",16],["2023-03-13",8],["2023-03-20",3],["2023-03-27",3],["2023-04-03",23],["2023-04-10",9],["2023-04-17",4],["2023-05-08",1],["2023-06-05",5],["2023-07-24",8],["2023-08-07",6],["2023-08-14",7],["2023-08-28",2],["2023-09-25",1]]},{"id":"Mario_Pipe","title":"Mario Pipe","cat":"tools","tags":["private"],"summary":"Mark Rober's hacked NES: a Raspberry Pi and a webcam in a doorway turn walking through it into a Mario level.","details":["OpenCV compares each webcam frame against a blurred grayscale snapshot of the empty doorway. When someone walks through, the Super Mario Bros. theme starts (or Careless Whisper, if you pick it) along with a countdown. At 100 it plays the hurry-up warning; at zero, the death sound and \u201cGame Over\u201d.","Written in one day, two days after UC37, with a one-line installer and a remove script. Leftover code shows it was meant to show the timer on a small LCD."],"learned":["motion detection by frame differencing in OpenCV","sounds on separate mixer channels","install scripts"],"lines":174,"facts":[],"langs":["Python","Shell"],"links":[{"repo":"eedeb/Mario_Pipe","public":false}],"first":"2022-08-17","last":"2022-08-23","commits":23,"weeks":[["2022-08-15",22],["2022-08-22",1]]},{"id":"eedeb.github.io","title":"Mrpi314 Tech site","cat":"web","tags":[],"summary":"My first website, which later became Chat314's homepage. I kept editing it for four years.","details":["It started in September 2022 as mrpi314.com on GitHub Pages: Markdown pages for Projects, Updates, The Games and a \u201cRandom\u201d fact page, styled with inline HTML and buttons. 153 of its 330 commits came in 2022 alone, most of them made in the browser.","In September 2024 it moved to chat314.com and became the homepage for Chat314, with a dark theme and the #38B6FF blue that eedeb.dev still uses. Later it gained an About page and, in 2025, a canvas Pong game against the computer."],"learned":["HTML and CSS by hand","GitHub Pages and Jekyll","custom domains and CNAME records","a canvas game loop in JavaScript"],"lines":756,"facts":["mrpi314.com \u2192 chat314.com"],"langs":["CSS","HTML","JavaScript"],"links":[{"repo":"eedeb/eedeb.github.io","public":true}],"first":"2022-09-24","last":"2026-10-04","commits":330,"weeks":[["2022-09-19",14],["2022-09-26",11],["2022-10-03",84],["2022-10-10",33],["2022-10-17",5],["2022-11-14",3],["2022-11-28",3],["2023-01-02",3],["2023-02-27",6],["2023-03-06",3],["2023-03-13",1],["2023-04-03",1],["2023-05-01",1],["2023-05-08",1],["2023-09-04",7],["2023-09-18",2],["2024-01-01",8],["2024-01-15",3],["2024-03-04",1],["2024-03-11",10],["2024-03-18",1],["2024-04-01",9],["2024-04-29",2],["2024-06-17",1],["2024-07-08",4],["2024-07-15",1],["2024-09-02",23],["2024-09-23",12],["2024-09-30",1],["2024-10-07",6],["2024-10-14",4],["2024-10-21",2],["2024-11-04",1],["2024-11-11",1],["2024-11-25",1],["2024-12-09",5],["2024-12-23",1],["2025-01-06",1],["2025-01-13",9],["2025-01-27",4],["2025-02-17",3],["2025-02-24",1],["2025-03-03",2],["2025-03-10",3],["2025-03-17",2],["2025-03-31",1],["2025-04-07",1],["2025-04-28",2],["2025-05-26",12],["2025-06-09",1],["2025-08-04",1],["2025-08-11",1],["2025-10-13",6],["2026-05-04",1],["2026-05-25",2],["2026-06-01",1],["2026-09-28",1]]},{"id":"raspberry-pi-case-CAD","title":"Raspberry Pi case","cat":"tools","tags":["private"],"summary":"A 3D-printable Raspberry Pi 4 case with a built-in speaker housing, designed to give UC37 a body.","details":["Seven STL parts: a two-piece top, a two-piece bottom, two speaker cases and a hinge. They're printed separately and glued, so the case opens like a clamshell, with room for a mini aux speaker and a micro-HDMI adapter. The README walks through assembly step by step and links the exact parts."],"learned":["CAD modelling and STL export","splitting a model into printable parts","designing hardware around software"],"lines":null,"facts":["7 STL parts"],"langs":["CAD / STL"],"links":[{"repo":"eedeb/raspberry-pi-case-CAD","public":false}],"first":"2022-10-22","last":"2023-04-02","commits":14,"weeks":[["2022-10-17",13],["2023-03-27",1]]},{"id":"UC37math","title":"UC37 Math","cat":"games","tags":["private"],"summary":"A talking math flashcard game with levels, built in pygame.","details":["It drills addition, subtraction, multiplication and division, and reads every problem aloud with pyttsx3. Every 60 correct answers you level up: the first six levels use single digits, level 7 brings in two-digit numbers, and it keeps going past 13. Before your first try at each kind of problem it shows a worked example.","Your score is saved by rewriting mathdata.py, the same trick UC37 used. It was written in a day, one week before ChatGPT came out."],"learned":["text input and rendering in pygame","levels and progression","keeping progress between runs"],"lines":581,"facts":[],"langs":["Python","Shell"],"links":[{"repo":"eedeb/UC37math","public":false}],"first":"2022-11-23","last":"2022-11-24","commits":10,"weeks":[["2022-11-21",10]]},{"id":"web-terminal","title":"Web Terminal","cat":"web","tags":["private"],"summary":"A Linux terminal in a web page, built in one evening with Flask.","details":["Type a command into a form; Flask runs it with os.popen and prints the output in a box, with the working directory shown above it. Every command runs in a fresh shell, so cd would do nothing. The server catches cd and calls os.chdir itself. There's also a clear command and a cheat sheet of basic commands."],"learned":["Flask routes, templates and form POSTs","why each shell command starts fresh","why a web page that runs any command is dangerous"],"lines":76,"facts":[],"langs":["HTML","Python"],"links":[{"repo":"eedeb/web-terminal","public":false}],"first":"2023-01-11","last":"2023-01-11","commits":7,"weeks":[["2023-01-09",7]]},{"id":"spell","title":"Spell","cat":"games","tags":["school account"],"summary":"A spoken spelling-bee trainer, made on my school GitHub account.","details":["It picks a random word from about 1,100 spelling-bee words, says it with Google text-to-speech, and plays it through pygame. You type the spelling. Type \u201crepeat\u201d to hear it again; get it wrong and it shows the right spelling before moving on."],"learned":["gTTS with pygame audio","input loops and the random module"],"lines":39,"facts":[],"langs":["Python"],"links":[{"repo":"Mrpi314sch/spell","public":true}],"first":"2023-03-01","last":"2023-03-04","commits":5,"weeks":[["2023-02-27",5]]},{"id":"Scoring","title":"123scoring","cat":"web","tags":[],"summary":"A live scoreboard site for a made-up e-sport, at 123scoring.com.","details":["counter.py ran a simulated match: two teams, six innings, a countdown each round, and random scores from \u22125 to 20, written to a file after every step. The Flask app read that file every five seconds and pushed the score, round, title and an ad slot to every open browser with server-sent events. The page played a ding whenever the score changed."],"learned":["live updates with server-sent events","Python generators and streaming responses","keeping a simulation separate from the site that shows it"],"lines":288,"facts":[],"langs":["HTML","Python"],"links":[{"repo":"eedeb/Scoring","public":true}],"first":"2023-06-15","last":"2024-07-17","commits":12,"weeks":[["2023-06-12",2],["2023-06-19",1],["2023-09-04",1],["2024-05-06",5],["2024-05-13",1],["2024-07-15",2]]},{"id":"Jimbot","title":"Jimbot","cat":"voice","tags":[],"summary":"UC37 merged into one repo, renamed and rebuilt. It shipped 17 releases and later got GPT.","details":["Jimbot combined UC37, its skills and its wake word into one repo with an easier name. The core was the same (voice or typed input, the moodometer, teachable commands), but now it was packaged properly: versioned GitHub releases from v1.0.0 (September 2023) to v1.4.0 (July 2024), an Install.sh download, and an update button in the app.","1.1 added a minimize button and 1.2 a new UI. In 1.3, every Python dependency moved into one folder so it could run in a virtual environment on Ubuntu 23. 1.4.0 added Classy: Jimbot classified each request, then sent it to gpt-4o-mini, web search or DALL-E 3. Google search moved to scraping results with BeautifulSoup."],"learned":["versioning and GitHub releases","virtual environments","the OpenAI API","routing requests by intent","swapping a library when one breaks (pynput)"],"lines":1603,"facts":["17 releases"],"langs":["Python","Shell"],"links":[{"repo":"eedeb/Jimbot","public":true}],"first":"2023-08-17","last":"2024-08-17","commits":177,"weeks":[["2023-08-14",18],["2023-08-21",1],["2023-08-28",6],["2023-09-04",9],["2023-09-11",3],["2023-09-18",26],["2023-09-25",7],["2023-10-02",10],["2023-10-09",4],["2023-10-16",13],["2023-10-23",4],["2023-10-30",11],["2023-11-06",5],["2023-11-13",1],["2023-11-20",14],["2023-11-27",14],["2023-12-18",2],["2023-12-25",3],["2024-01-15",2],["2024-01-22",1],["2024-01-29",3],["2024-02-05",2],["2024-02-12",2],["2024-02-19",1],["2024-07-15",14],["2024-08-12",1]]},{"id":"Jimbot-website","title":"Jimbot website","cat":"web","tags":[],"summary":"The site for Jimbot at jb.mrpi314.com, including a page explaining how its AI worked.","details":["Install and remove buttons copied the one-line commands to your clipboard, next to a demo video and screenshots. A second page explained the moodometer: how keywords add mood numbers, how the last mood carries over, and how an angry Jimbot only gets out of the loop when you apologize."],"learned":["the Clipboard API in JavaScript","explaining how a system works in plain words"],"lines":147,"facts":[],"langs":["HTML"],"links":[{"repo":"eedeb/Jimbot-website","public":true}],"first":"2023-09-19","last":"2024-11-19","commits":49,"weeks":[["2023-09-18",34],["2023-09-25",1],["2023-10-02",1],["2023-10-09",1],["2023-10-23",1],["2023-11-20",5],["2023-11-27",2],["2023-12-04",1],["2023-12-25",1],["2024-02-19",1],["2024-11-18",1]]},{"id":"School-Variety","title":"School Variety","cat":"voice","tags":["archived"],"summary":"A school project: a talking English\u2013Spanish translator with a picture menu.","details":["A pygame menu with four picture buttons: English to Spanish, Spanish to English, a school tour and lunch. You speak, Google speech recognition writes it down, and GPT translates it. The system prompt tells it to return only the translation, with no explanation. The answer is shown on screen and read aloud."],"learned":["controlling an LLM with a system prompt","chat history as a list of messages","clickable areas in pygame"],"lines":252,"facts":[],"langs":["Python"],"links":[{"repo":"eedeb/School-Variety","public":true}],"first":"2024-01-10","last":"2024-01-17","commits":8,"weeks":[["2024-01-08",6],["2024-01-15",2]]},{"id":"Search_Scrape","title":"Search_Scrape","cat":"tools","tags":[],"summary":"My first package on PyPI: ask it a question and get back the text of the answer from the web.","details":["Version 1 scraped Google's results page directly with requests and BeautifulSoup. When Google got harder to scrape, it gained browser headers, then a Bing API version (still in the code, commented out), and finally the Google Custom Search API to find links, with each page scraped for its main text.","The cleanup was written for speech: \u00b0 becomes \u201cdegrees\u201d, :00 becomes \u201co'clock\u201d, \u201cN F L\u201d becomes \u201cNFL\u201d. Jimbot, Chat314 and FreeClaw's search all grew out of it."],"learned":["web scraping with BeautifulSoup","packaging with setup.py and publishing to PyPI","working around bot blocking, then using an official API"],"lines":214,"facts":["on PyPI"],"langs":["Python"],"links":[{"repo":"eedeb/Search_Scrape","public":true}],"first":"2024-01-30","last":"2025-08-23","commits":12,"weeks":[["2024-01-29",3],["2024-02-05",4],["2024-08-05",1],["2024-11-11",2],["2024-12-02",1],["2025-08-18",1]]},{"id":"CustomChat","title":"CustomChat","cat":"ai","tags":[],"summary":"Jimbot's brain as a pip package, so any Python program can have a chatbot.","details":["CustomChat.get_response(text, username) returns a main reply and a follow-up. Each username's history and mood are saved to their own file, so one install can talk to many people at once, the start of the multi-user design Chat314 needed. A configuration file turns command running, web scraping and editing on or off.","New_ai.py was my first try at real language understanding. NLTK tokenizes and stems the input, keyword lists tag it with intents (greeting, question, personal, good or bad), and the moodometer picks the reply. That hand-written tagging is what Classy later replaced with a neural network."],"learned":["designing an API other code calls","keeping each user's state separate","tokenizing and stemming with NLTK","tagging intents by hand"],"lines":1210,"facts":["9 PyPI releases"],"langs":["Python"],"links":[{"repo":"eedeb/CustomChat","public":true}],"first":"2024-03-01","last":"2024-07-07","commits":65,"weeks":[["2024-02-26",15],["2024-03-04",10],["2024-03-11",4],["2024-03-25",3],["2024-04-01",6],["2024-04-15",15],["2024-04-29",9],["2024-06-10",1],["2024-07-01",2]]},{"id":"ZipPy","title":"ZipPy","cat":"tools","tags":["private"],"summary":"Run a Python app from a single ZIP that carries its own virtual environment.","details":["A ten-line shell script: unzip the app into a hidden folder, activate the venv bundled in its Dependencies/ folder, run main.py, then clean up. It was a way to share apps without asking anyone to pip install anything."],"learned":["how virtual environments work","Bash paths and parameter expansion"],"lines":11,"facts":[],"langs":["Shell"],"links":[{"repo":"eedeb/ZipPy","public":false}],"first":"2024-03-17","last":"2024-03-21","commits":5,"weeks":[["2024-03-11",4],["2024-03-18",1]]},{"id":"Classy","title":"Classy","cat":"ai","tags":[],"summary":"A neural network that reads a message and decides what kind of request it is. It still routes FreeClaw's messages today.","details":["Classy sorts text into 16 intents: Writing, List, Edit, Coding, Suggest, Explain, Logic, Math, Dall-e, Search, Context, Utility, About-user, Personal-question, Greeting/goodbye and Banter. Each intent goes somewhere different: a cheap model, web search, DALL-E or a stronger model. The idea of using the cheapest model that can do the job started here.","The first version followed the classic PyTorch chatbot recipe: NLTK stemming, a bag-of-words vector and a small feed-forward network. It later moved to all-MiniLM-L6-v2 sentence embeddings (384 numbers per sentence) feeding a 384\u219264\u219216 network, with a seeded train/validation split, class weights for uneven data, the Adam optimizer and the best checkpoint kept. Anything under 50% confidence falls back.","The dataset grew from hand-written patterns to 2,843 examples. In July 2026 a script normalized its punctuation, removed duplicates and filled known gaps. Classy also had a public API on Chat314."],"learned":["training neural networks in PyTorch","bag-of-words vs. sentence embeddings","train/validation splits and class weights","building and cleaning a dataset","routing to cheaper models"],"lines":2173,"facts":["18 PyPI releases","2,843 training examples"],"langs":["Python"],"links":[{"repo":"eedeb/Classy","public":true}],"first":"2024-07-07","last":"2026-07-24","commits":172,"weeks":[["2024-07-01",4],["2024-07-08",12],["2024-07-15",2],["2024-07-29",6],["2024-08-05",3],["2024-08-12",8],["2024-08-26",6],["2024-09-16",6],["2024-09-23",3],["2024-10-07",2],["2024-10-21",3],["2024-10-28",14],["2024-11-04",4],["2024-11-11",2],["2024-11-18",3],["2024-12-02",2],["2024-12-09",1],["2024-12-23",7],["2025-01-13",5],["2025-02-24",6],["2025-03-03",4],["2025-03-17",3],["2025-04-07",3],["2025-04-28",2],["2025-05-05",4],["2025-05-12",4],["2025-05-19",1],["2025-05-26",10],["2025-06-02",1],["2025-06-09",9],["2025-06-16",3],["2025-06-23",1],["2025-06-30",4],["2025-07-07",2],["2025-07-14",3],["2025-07-21",2],["2025-08-04",2],["2025-08-18",1],["2025-08-25",4],["2025-09-01",1],["2025-12-15",3],["2025-12-22",3],["2026-03-23",1],["2026-05-25",1],["2026-07-20",1]]},{"id":"Chat314","title":"Chat314","cat":"web","tags":["private"],"summary":"app.chat314.com, my own AI chat service, with accounts, an API, embeddable widgets and premium plans.","details":["A Flask app behind nginx and gunicorn on my own Linux server, with Let's Encrypt certificates. Accounts are stored in SQLite through SQLAlchemy, with hashed passwords. Each user gets an API key, can add their own OpenAI or Bing keys, and keeps a saved chat history.","Every message goes through Classy first and is then routed. Small talk went to llama-3.1-8b-instant; writing and reasoning to bigger models (gpt-4o-mini, Llama 4 Maverick, gpt-oss-120b); image requests to DALL-E 3, with a per-user image limit. In March 2025 most of it moved to Groq for speed and cost, and premium users could pick their own reasoning and writing models.","It kept growing: an OpenAI-compatible /v1/chat/completions endpoint, a chat widget for any site, a page builder that made each user a custom-colored chat page, and a Raspberry Pi voice client with ElevenLabs speech and an I2C LCD. It had 4,456 lines by December 2024."],"learned":["accounts, password hashing and SQL","running a production server (nginx, gunicorn, certbot)","designing an OpenAI-compatible API","routing between models and providers"],"lines":6567,"facts":["app.chat314.com"],"langs":["HTML","Python","Shell"],"links":[{"repo":"eedeb/Chat314","public":false}],"first":"2024-08-04","last":"2026-05-20","commits":326,"weeks":[["2024-07-29",4],["2024-08-05",2],["2024-08-12",4],["2024-08-26",5],["2024-09-02",2],["2024-09-09",1],["2024-09-23",13],["2024-10-07",4],["2024-10-14",13],["2024-10-21",11],["2024-10-28",1],["2024-11-11",12],["2024-11-18",3],["2024-11-25",11],["2024-12-02",1],["2024-12-09",16],["2024-12-16",18],["2024-12-23",5],["2024-12-30",3],["2025-01-13",4],["2025-01-20",1],["2025-01-27",4],["2025-02-03",8],["2025-02-10",2],["2025-02-17",5],["2025-02-24",9],["2025-03-03",16],["2025-03-10",13],["2025-03-17",6],["2025-03-24",2],["2025-03-31",2],["2025-04-07",3],["2025-04-21",5],["2025-04-28",33],["2025-05-05",12],["2025-05-12",1],["2025-05-19",5],["2025-05-26",16],["2025-06-02",1],["2025-06-09",11],["2025-06-16",6],["2025-06-30",1],["2025-07-14",2],["2025-07-21",8],["2025-07-28",2],["2025-08-11",2],["2025-08-25",2],["2025-09-01",1],["2025-09-08",2],["2025-09-15",1],["2025-10-13",1],["2025-10-27",3],["2025-12-15",1],["2025-12-22",2],["2026-01-05",1],["2026-02-09",1],["2026-04-13",1],["2026-05-18",1]]},{"id":"RetroBowlCollege","title":"Retro Bowl College","cat":"games","tags":["fork"],"summary":"An ad-free, unblocked copy of Retro Bowl College, with my own rosters and a panic button.","details":["A fork of a static HTML5 build of the game. I took the ads out, added KeyRedirect.js so the backtick key jumps straight to google.com, and hosted it on GitHub Pages at powerschool.chat314.com. A burst of edits in September 2025 rewrote the game's data files: team names, colleges and player names."],"learned":["how an HTML5 game loads its data files","keyboard events in JavaScript","DNS subdomains"],"lines":null,"facts":[],"langs":["HTML","JavaScript"],"links":[{"repo":"eedeb/RetroBowlCollege","public":true}],"first":"2025-01-06","last":"2025-10-06","commits":22,"weeks":[["2025-01-06",4],["2025-09-22",15],["2025-10-06",3]]},{"id":"Xbox-driver","title":"Xbox driver","cat":"tools","tags":[],"summary":"Control a Windows PC with an Xbox controller, including typing by voice.","details":["It reads raw gamepad events with the inputs library. The left stick moves the mouse, with a dead zone and adjustable sensitivity, and the triggers click. The right stick scrolls (faster when you press it in), the D-pad gives arrow keys, and the bumpers and face buttons map to keys. Holding Y starts a speech-recognition thread that types what you say. Built in a day and packaged as an .exe."],"learned":["reading raw controller input","dead zones and sensitivity","threads so voice input doesn't block the controls","packaging Python as an .exe"],"lines":211,"facts":[],"langs":["Python"],"links":[{"repo":"eedeb/Xbox-driver","public":true}],"first":"2025-01-08","last":"2025-01-09","commits":12,"weeks":[["2025-01-06",12]]},{"id":"Chat314-extension","title":"Chat314 extension","cat":"web","tags":[],"summary":"A Chrome extension that drops the Chat314 chat bubble onto any website.","details":["A Manifest V3 extension. Clicking the toolbar icon uses chrome.scripting to inject content.js into the current tab. That draws a floating chat button and panel inside a Shadow DOM, so the page's own CSS can't break it, and talks to app.chat314.com."],"learned":["extension manifests and permissions","injecting content scripts","isolating styles with Shadow DOM"],"lines":310,"facts":[],"langs":["HTML","JavaScript"],"links":[{"repo":"eedeb/Chat314-extension","public":true}],"first":"2025-01-29","last":"2025-01-30","commits":14,"weeks":[["2025-01-27",14]]},{"id":"NN-from-scratch","title":"NN from scratch","cat":"ai","tags":[],"summary":"A neural network with no PyTorch: the forward pass, backpropagation and gradient descent written out by hand.","details":["simple.py starts with the classic test: a 2-2-1 sigmoid network learning a logic gate, with every weight, bias and derivative written out. base_nn.py scales that up to a real intent classifier: 384 sentence-embedding inputs, 64 ReLU hidden neurons, a softmax output and cross-entropy loss, all in plain Python lists and NumPy.","The trained weights are saved to model.json and loaded by Classy's model2, so the hand-written network can run without PyTorch. Alongside it, local-ai.py ran a copy of Chat314 completely offline on llama.cpp, with a Phi-2 GGUF model behind an OpenAI-style interface."],"learned":["backpropagation and the chain rule","ReLU, softmax and cross-entropy","weight initialization and learning rates","running a local LLM with llama.cpp"],"lines":1787,"facts":[],"langs":["Python"],"links":[{"repo":"eedeb/NN-from-scratch","public":true}],"first":"2025-09-04","last":"2025-11-24","commits":21,"weeks":[["2025-09-01",8],["2025-09-08",1],["2025-10-13",1],["2025-10-27",4],["2025-11-03",5],["2025-11-24",2]]},{"id":"FreeClaw-private","title":"FreeClaw (prototype)","cat":"ai","tags":["private"],"summary":"The first FreeClaw: a tool-using agent on Groq that searched the web, built pages and controlled my house.","details":["An agent loop on Groq. Classy tags each message first: greetings and small talk go to llama-3.1-8b-instant with no tools and a short history, and real tasks go to gpt-oss-120b with every tool. The tools were search, read_web, create_file, create_page (publishing an HTML page), run_bash_command, an Echo Dot that speaks text, smart-TV power and volume, and YouTube on the TV. The last three went through my Home Assistant server.","It ran first as a Discord bot and later behind a FastAPI /chat endpoint with text-to-speech. Models often sent broken tool arguments, so json_repair fixes them before they run."],"learned":["the agent loop: tool call, result, next turn","JSON-schema tool definitions","trimming context by intent to save tokens","Home Assistant's REST API","Discord bots"],"lines":702,"facts":[],"langs":["Python"],"links":[{"repo":"eedeb/FreeClaw-private","public":false}],"first":"2026-02-15","last":"2026-05-30","commits":36,"weeks":[["2026-02-09",1],["2026-02-16",1],["2026-02-23",6],["2026-03-02",1],["2026-03-23",1],["2026-03-30",1],["2026-04-13",1],["2026-04-20",1],["2026-04-27",4],["2026-05-04",6],["2026-05-11",8],["2026-05-18",3],["2026-05-25",2]]},{"id":"FreeClaw","title":"FreeClaw","cat":"ai","tags":[],"summary":"An open-source AI agent that doesn't burn your money. My biggest public project.","details":["FreeClaw runs on your own machine behind a password-protected web UI. It remembers facts about you in context.md, searches the web with its own DuckDuckGo-and-scraping pipeline (no extra model call), runs bash only after you approve it, reads and writes files, publishes pages, describes images, schedules its own future tasks, and connects to any MCP server over HTTP or stdio.","Cost drives the design. Classy (or, optionally, the Jev decision model) tags every message, and the tag decides which tools are offered, how much history is sent and the temperature. History is tiered: recent turns go in full, older ones as plain text, and the rest as a one-line digest you can search. The prompt is ordered so providers can cache it, and if one provider fails it falls through to the next.","It grew a Chromium agent browser with a live view, a Developer app (editor, code runs and git), subagents, an MCP app store, a setup wizard, a scheduled-tasks page, and tray apps and installers for Windows and macOS. Commits picked up sharply after June 2026."],"learned":["designing an agent around token cost","streaming with server-sent events","MCP clients over HTTP and stdio","permission gates and sandboxing","installers for Linux, macOS and Windows","running a project through pull requests"],"lines":32905,"facts":["61 merged PRs","MIT license"],"langs":["HTML","JavaScript","PowerShell","Python","Shell"],"links":[{"repo":"eedeb/FreeClaw","public":true}],"first":"2026-05-10","last":"2026-10-23","commits":373,"weeks":[["2026-05-04",2],["2026-05-11",7],["2026-05-18",8],["2026-05-25",16],["2026-06-01",28],["2026-06-08",8],["2026-06-15",5],["2026-06-22",4],["2026-06-29",24],["2026-07-06",15],["2026-07-13",26],["2026-07-20",20],["2026-07-27",18],["2026-08-03",6],["2026-08-10",4],["2026-08-17",17],["2026-08-24",6],["2026-08-31",6],["2026-09-07",5],["2026-09-14",4],["2026-09-21",6],["2026-09-28",63],["2026-10-05",11],["2026-10-12",38],["2026-10-19",26]]},{"id":"FreeClaw-ios","title":"Talon for iOS","cat":"ai","tags":["private"],"summary":"A native SwiftUI app for FreeClaw and Talon. Your agent can even call your phone.","details":["It isn't a web wrapper. It talks to the FreeClaw server's REST and streaming API and draws its own chat, files, browser, developer, app store and settings screens, with push notifications, home-screen widgets, and Siri and Shortcuts through App Intents.","Calls use CallKit and PushKit VoIP pushes. The agent can ring you; Apple's on-device speech recognition hears you, and the reply is read aloud as it streams, so no audio leaves the phone. The agent can also add Calendar events, Reminders and Contacts on the phone through EventKit.","Getting into the App Store meant screenshots in every iPhone size, privacy answers and a reply to an App Review information request."],"learned":["Swift, SwiftUI and async/await","CallKit, PushKit, EventKit and WidgetKit","Keychain storage","App Store submission and review"],"lines":15438,"facts":["App Store"],"langs":["Swift"],"links":[{"repo":"eedeb/FreeClaw-ios","public":false}],"first":"2026-07-03","last":"2026-10-23","commits":54,"weeks":[["2026-06-29",5],["2026-07-06",4],["2026-07-13",4],["2026-08-24",1],["2026-08-31",1],["2026-10-05",15],["2026-10-12",15],["2026-10-19",9]]},{"id":"Minecraft","title":"WebCraft","cat":"games","tags":[],"summary":"A Minecraft clone that runs in the browser, from Perlin-noise terrain all the way to the End.","details":["Three.js with no build step, on GitHub Pages. The world is infinite and seeded with Perlin noise, with biomes, caves, ores, villages and a stronghold. Physics is a fixed 20-tick loop modeled on Minecraft Java's gravity, friction, sprinting and sneaking.","Survival works the way it should: tiered tools, a 36-slot inventory with real stack handling, crafting, furnaces, hunger, mobs with AI (zombies, creepers, endermen, blazes), TNT, buckets, beds, the Nether through portals and the End. The world saves to localStorage. It was one of the first things I built with a coding harness, about 6,600 lines in two weeks."],"learned":["3D rendering with Three.js","procedural generation with noise","chunk meshing and fixed-timestep physics","steering an AI coding agent on a big codebase"],"lines":6640,"facts":["minecraft.eedeb.dev"],"langs":["CSS","HTML","JavaScript"],"links":[{"repo":"eedeb/Minecraft","public":true}],"first":"2026-07-03","last":"2026-10-20","commits":30,"weeks":[["2026-06-29",14],["2026-07-06",10],["2026-07-13",3],["2026-09-07",1],["2026-10-19",2]]},{"id":"eedeb-sites","title":"eedeb.dev","cat":"web","tags":[],"summary":"This site, plus the sites for FreeClaw, SAT English and a local headlight-restoration business.","details":["eedeb.dev opens on a deliberately plain hand-written page that shatters into the real, AI-designed one, a joke about how the site got built. The repo also holds FreeClaw's 2,200-line landing page (install commands, Mac and Windows downloads, hosted plans), the SAT English app page, and a site for Clear Vision Headlights in Quarryville, PA."],"learned":["visual design and animation","landing pages and marketing copy","serving many subdomains from one nginx server"],"lines":4329,"facts":[],"langs":["HTML"],"links":[{"repo":"eedeb/eedeb-sites","public":true}],"first":"2026-07-05","last":"2026-09-20","commits":48,"weeks":[["2026-06-29",2],["2026-07-06",5],["2026-07-13",5],["2026-07-20",2],["2026-07-27",10],["2026-08-03",12],["2026-08-10",6],["2026-08-24",3],["2026-09-07",1],["2026-09-14",2]]},{"id":"SAT-study","title":"SAT English","cat":"ai","tags":["private"],"summary":"An iOS app that writes endless Digital SAT Reading and Writing questions and explains every answer.","details":["Every question is generated by gpt-oss-120b on Groq, aimed at one of the four official domains and one specific skill. The prompt includes hand-picked example questions in the exact JSON format it wants back, and asks for a reason behind each choice, which makes the model check that only one answer works. Questions are checked before they're shown, the next one loads while you read the explanation, and the difficulty adapts.","A RateLimiter actor keeps it inside Groq's free tier: 20 requests a minute, at least 1.5 seconds apart, a daily cap of 800 that survives restarts, and it honours retry-after on a 429. You can also import your own questions from a PDF."],"learned":["few-shot prompting and output validation","Swift actors and concurrency","rate limiting and back-off","parsing PDFs with PDFKit"],"lines":2498,"facts":[],"langs":["Swift"],"links":[{"repo":"eedeb/SAT-study","public":false}],"first":"2026-07-10","last":"2026-07-12","commits":5,"weeks":[["2026-07-06",5]]},{"id":"Clash-Royale","title":"Arena Royale","cat":"games","tags":[],"summary":"A Clash Royale-style card battler in the browser, with an AI opponent and online 1v1.","details":["Vanilla JavaScript with no build step: three-minute matches on a two-lane arena, an elixir bar, a four-card hand and 37 cards (troops, buildings and spells), plus a 10-arena Trophy Road, card upgrades and a deck builder, all saved in localStorage.","The AI defends lanes, counters pushes and builds its own attacks. \u201cBattle a Friend\u201d uses PeerJS: one player hosts a room with a four-letter code, and the match runs peer-to-peer over WebRTC, with the host's copy of the game as the source of truth. Built over a weekend."],"learned":["real-time game loops","writing a game AI","peer-to-peer networking over WebRTC","keeping two players' games in sync"],"lines":3011,"facts":["clashroyale.eedeb.dev"],"langs":["CSS","HTML","JavaScript"],"links":[{"repo":"eedeb/Clash-Royale","public":true}],"first":"2026-07-18","last":"2026-07-19","commits":6,"weeks":[["2026-07-13",6]]},{"id":"FreeClaw-voice","title":"FreeClaw Voice","cat":"voice","tags":["private"],"summary":"Say \u201chey Jarvis\u201d to a Raspberry Pi and FreeClaw answers out loud, fast.","details":["openWakeWord listens for the wake word on the Pi itself, WebRTC VAD decides when you've stopped talking, Groq's whisper-large-v3-turbo transcribes, and the text streams through FreeClaw's OpenAI-compatible API. Edge-TTS speaks the reply.","Most of the README is about cutting lag. The reply starts speaking after its first phrase, not the whole answer. Synthesis and playback run on separate threads, the speaker stays open instead of reopening ALSA for every sentence, and chimes never block. It needs no paid services."],"learned":["wake words and voice-activity detection","streaming text to speech sentence by sentence","producer/consumer threads","measuring and cutting latency"],"lines":2687,"facts":[],"langs":["Python","Shell"],"links":[{"repo":"eedeb/FreeClaw-voice","public":false}],"first":"2026-08-01","last":"2026-08-02","commits":7,"weeks":[["2026-07-27",7]]},{"id":"yoi","title":"Youth Outreach Intl.","cat":"web","tags":[],"summary":"The website for Youth Outreach International, a 501(c)(3) ministry in Lancaster, PA.","details":["Plain HTML and CSS with no framework: home, ministries, history, news from Haiti and Kenya, and a get-involved page, with the copy and logo taken from the printed brochure. The galleries hold about 150 photos.","A GitHub Actions workflow runs whenever a photo is uploaded, even through GitHub's website. It strips location and camera data, converts iPhone HEIC files, trims and shrinks them, then rebuilds photos.json, because GitHub Pages can't list a folder."],"learned":["building for a real client","CI with GitHub Actions","image metadata and privacy","working within static hosting"],"lines":2073,"facts":["yoi.eedeb.dev"],"langs":["CSS","HTML","JavaScript","Python"],"links":[{"repo":"eedeb/yoi","public":true}],"first":"2026-08-05","last":"2026-10-04","commits":10,"weeks":[["2026-08-03",5],["2026-09-28",5]]},{"id":"FreeClaw-Jarvis","title":"Jarvis (Mark Lite)","cat":"voice","tags":[],"summary":"An Iron Man-style heads-up display for Windows, with FreeClaw as its brain.","details":["The Mark 5 HUD (a glowing orb, floating widgets and a line of speech at the bottom) runs in an eel window: Python on one side, a large HTML and JavaScript interface on the other. Say \u201cHey Jarvis\u201d and it talks to a FreeClaw user called Jarvis over server-sent events, and it has its own MCP server so the agent can drive the HUD.","Wiring it up turned up real bugs in FreeClaw, such as Windows paths being mangled when MCP commands were read back from .env. They were written up in FREECLAW-CHANGES.md and fixed upstream. It ships with a PowerShell installer tested end to end."],"learned":["desktop UIs with eel","one app driving another through its API","writing my own MCP server","Windows path and escaping bugs"],"lines":12034,"facts":[],"langs":["CSS","HTML","JavaScript","PowerShell","Python"],"links":[{"repo":"eedeb/FreeClaw-Jarvis","public":true}],"first":"2026-09-01","last":"2026-09-02","commits":6,"weeks":[["2026-08-31",6]]},{"id":"FreeJarvis","title":"FreeJarvis","cat":"voice","tags":[],"summary":"Point at your screen and the mouse follows; pinch to click. Say \u201chey Jarvis\u201d for an assistant with 44 tools.","details":["A webcam and MediaPipe find 21 landmarks on your hand. The camera's view is mapped onto the screen with an overscan margin, so the middle 80% covers the whole monitor, and jitter is filtered out. Real Windows mouse input comes out the other end, so it works in every app. A \u201cnano gauntlet\u201d is drawn over your hand straight from the landmarks.","Jarvis lives on a translucent workbench where it can pin live gauges and cards, follow standing orders and watch sensors. It installs with one PowerShell command into its own private Python."],"learned":["hand tracking and computer vision","filtering noisy signals","mapping between coordinate spaces","Windows input and overlay windows","testing code that depends on hardware"],"lines":18422,"facts":["~5,000 lines of tests"],"langs":["PowerShell","Python"],"links":[{"repo":"eedeb/FreeJarvis","public":true}],"first":"2026-09-04","last":"2026-09-20","commits":6,"weeks":[["2026-08-31",1],["2026-09-07",1],["2026-09-14",4]]},{"id":"FreeBusiness","title":"Talon (hosted)","cat":"ai","tags":["private"],"summary":"FreeClaw as a service: sign up and get your own agent with nothing to install. Live at askmytalon.com.","details":["Each account is its own FreeClaw, running as a separate Linux user, bound to localhost and reached through nginx. A supervisor treats instances like a cache: it starts them on demand, puts idle ones to sleep and evicts the least recently used, so one small server can hold many accounts. A sleeping account wakes when you visit. All accounts share one hard-linked copy of the Python environment, which uses no extra disk.","A metering proxy holds the real API keys and counts each account's usage against its plan (free, a $0.99 intro week, $6.99 a month, and Enterprise), billed through Stripe. Around that came security hardening, firewalled sandboxes, per-account browser proxies, log privacy, Terms and a Privacy Policy, suspensions, Discord and Teams bots, seasonal themes, and sites the agent publishes to their own subdomain.","It launched publicly on October 12, 2026, five weeks after the first commit."],"learned":["multi-tenant architecture and process supervision","metering, quotas and Stripe billing","Linux security: users, firewalls, AppArmor, sandboxes","privacy, legal terms and running a business"],"lines":38516,"facts":["askmytalon.com","57 test files"],"langs":["CSS","HTML","JavaScript","Python","Shell"],"links":[{"repo":"eedeb/FreeBusiness","public":false}],"first":"2026-09-18","last":"2026-10-23","commits":260,"weeks":[["2026-09-14",13],["2026-09-21",28],["2026-09-28",70],["2026-10-05",73],["2026-10-12",57],["2026-10-19",19]]},{"id":"Mark6","title":"Mark 6","cat":"ai","tags":[],"summary":"A desktop app that lends the tools on your own computer to your agent in the cloud.","details":["A hosted agent can't reach the MCP servers that live on your PC, like ones that read your files or drive your apps. Mark 6 connects out to the server, holds a long-poll connection open (so there's no port to forward) and relays tool calls to MCP servers running locally. Its timeouts sit between the server's (45s and 50s), so a slow tool gets reported by the end that knows which tool was slow.","It ships with two servers: computer use (your real screen, mouse and keyboard) and audio recall, which records the last 30 seconds the computer played through WASAPI loopback and transcribes it with faster-whisper. It has a small tkinter window for pairing, and it was rewritten from Node.js to Python on day one so Windows needs no install step."],"learned":["outbound connections and long-polling","relaying MCP between machines","audio capture and Whisper transcription","desktop GUIs with tkinter"],"lines":1975,"facts":[],"langs":["PowerShell","Python"],"links":[{"repo":"eedeb/Mark6","public":true}],"first":"2026-09-21","last":"2026-09-24","commits":15,"weeks":[["2026-09-21",15]]}],"events":[{"date":"2022-08-15","label":"GitHub account","kind":"me","note":"I create the account as Mrpi314tech (later renamed eedeb) and push UC37 the same day."},{"date":"2022-11-30","label":"ChatGPT","kind":"world","note":"OpenAI opens ChatGPT to the public."},{"date":"2023-03-14","label":"GPT-4 & Claude","kind":"world","note":"OpenAI ships GPT-4, and Anthropic releases Claude the same day."},{"date":"2024-03-04","label":"Claude 3","kind":"world","note":"Anthropic releases the Claude 3 family."},{"date":"2024-05-13","label":"GPT-4o","kind":"world","note":"OpenAI's real-time voice and vision model."},{"date":"2024-09-12","label":"OpenAI o1","kind":"world","note":"The first big \u201creasoning\u201d model."},{"date":"2024-11-25","label":"MCP","kind":"world","note":"Anthropic announces the Model Context Protocol, later built into FreeClaw and Mark 6."},{"date":"2025-01-20","label":"DeepSeek-R1","kind":"world","note":"An open reasoning model that rivals the frontier labs."},{"date":"2025-02-24","label":"Claude Code","kind":"world","note":"Anthropic previews its terminal coding agent."},{"date":"2025-08-07","label":"GPT-5","kind":"world","note":"OpenAI releases GPT-5."},{"date":"2026-01-30","label":"OpenClaw","kind":"world","note":"Clawdbot, the viral open-source agent, settles on the name OpenClaw. FreeClaw's first commit comes two weeks later."},{"date":"2026-06-01","label":"Coding harness","kind":"me","note":"June 2026: I start building with an AI coding harness, and my commit rate jumps."},{"date":"2026-10-12","label":"Talon launch","kind":"me","note":"The hosted FreeClaw service opens to the public."}],"generated":"2026-10-24"}</script>
+<script>
+(() => {
+  const DATA = JSON.parse(document.getElementById('data').textContent);
+  const P = DATA.projects, E = DATA.events;
+  const CATS = [['games', 'Games'], ['ai', 'AI & agents'], ['voice', 'Voice assistants'], ['web', 'Web'], ['tools', 'Tools & hardware']];
+  const CATNAME = Object.fromEntries(CATS);
+  const color = c => `var(--c-${c})`;
+  const DAY = 864e5;
+  const START = Date.UTC(2022, 6, 1), END = Date.UTC(2026, 11, 1);
+  const TODAY = Date.parse(DATA.generated);
+  const totalDays = (END - START) / DAY;
+  const t = s => Date.parse(s);
+  const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const fmt = s => { const d = new Date(s); return `${MON[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`; };
+  const fmtShort = s => { const d = new Date(s); return `${MON[d.getUTCMonth()]} ${d.getUTCFullYear()}`; };
+  const evDate = e => e.date === '2026-06-01' ? 'June 2026' : fmt(e.date);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const num = n => n.toLocaleString('en-US');
+
+  const on = Object.fromEntries(CATS.map(([c]) => [c, true]));
+  let showEvents = true;
+  let view = 'all';   // 'all' or a year
+
+  // ── stats
+  const commits = P.reduce((a, p) => a + p.commits, 0);
+  const lines = P.reduce((a, p) => a + (p.lines || 0), 0);
+  const yrs = ((TODAY - t(P[0].first)) / (365.25 * DAY)).toFixed(1);
+  document.getElementById('stats').innerHTML = [
+    [P.length, 'projects'], [num(commits), 'commits'], [`~${Math.round(lines / 1000)}k`, 'lines of code'], [yrs, 'years'],
+  ].map(([b, s]) => `<div class="stat"><b>${b}</b><small>${s}</small></div>`).join('');
+  document.getElementById('gen').textContent = `Last updated ${fmt(DATA.generated)}.`;
+
+  // ── category chips + events toggle
+  const chips = document.getElementById('chips');
+  const mkChip = (html, onClick) => {
+    const b = document.createElement('button');
+    b.className = 'chip'; b.innerHTML = html; b.setAttribute('aria-pressed', 'true');
+    b.addEventListener('click', () => { const v = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', v); onClick(v); });
+    chips.appendChild(b);
+  };
+  for (const [c, name] of CATS)
+    mkChip(`<span class="sw" style="background:${color(c)}"></span>${name}<span class="n">${P.filter(p => p.cat === c).length}</span>`, v => { on[c] = v; applyFilter(); });
+  mkChip(`<span class="evsw"><span class="sw evk"></span><span class="sw me"></span></span>Events`, v => { showEvents = v; render(); });
+
+  // ── year buttons
+  const years = document.getElementById('years');
+  for (const y of ['all', 2022, 2023, 2024, 2025, 2026]) {
+    const b = document.createElement('button');
+    b.textContent = y === 'all' ? 'All' : y; b.dataset.y = y;
+    b.setAttribute('aria-pressed', String(y === view));
+    b.addEventListener('click', () => setView(y));
+    years.appendChild(b);
+  }
+  const rangeOf = v => v === 'all' ? [START, END]
+    : [Math.max(START, Date.UTC(v, 0, 1) - 12 * DAY), Math.min(END, Date.UTC(v + 1, 0, 1) + 12 * DAY)];
+
+  // ── chart
+  const chart = document.getElementById('chart'), inner = document.getElementById('inner');
+  const labelW = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--label-w'));
+  const ppd = () => { const [a, b] = rangeOf(view); return Math.max(view === 'all' ? 0.42 : 0, (chart.clientWidth - labelW()) / ((b - a) / DAY)); };
+  const x = ms => (ms - START) / DAY * ppd();
+
+  const measure = (() => { const c = document.createElement('canvas').getContext('2d');
+    return (s, bold) => { c.font = `${bold ? 600 : 500} 11.5px Inter, system-ui, sans-serif`; return c.measureText(s).width; }; })();
+
+  const wkMax = Math.min(40, Math.max(...P.flatMap(p => p.weeks.map(w => w[1]))));
+  const wkAlpha = n => (0.45 + 0.55 * Math.sqrt(Math.min(n, wkMax) / wkMax)).toFixed(2);
+
+  function render() {
+    const k = ppd(), W = Math.ceil(totalDays * k);
+    inner.style.width = `calc(var(--label-w) + ${W}px)`;
+    const [r0, r1] = rangeOf(view);
+
+    // axis: years always, months when there's room
+    const monthPx = 30.4 * k;
+    const step = monthPx > 56 ? 1 : monthPx > 26 ? 3 : 0;
+    let ticks = '';
+    for (let y = 2022; y <= 2026; y++) for (let m = 0; m < 12; m++) {
+      const ms = Date.UTC(y, m, 1); if (ms < START || ms >= END) continue;
+      if (m === 0) ticks += `<div class="tick year" style="left:${x(ms)}px">${y}</div>`;
+      else if (step && m % step === 0) ticks += `<div class="tick" style="left:${x(ms)}px">${MON[m]}</div>`;
+    }
+    if (x(Date.UTC(2023, 0, 1)) - x(Date.UTC(2022, 7, 1)) > 50)
+      ticks += `<div class="tick year" style="left:${x(Date.UTC(2022, 7, 1))}px">2022</div>`;
+    ticks += `<div class="today-tag" style="left:${x(TODAY)}px">Today</div>`;
+
+    // events, packed into lanes so labels never overlap; near the right edge they hang left
+    let evHtml = '', lanes = [];
+    if (showEvents) E.forEach((e, i) => {
+      const ex = x(t(e.date)), w = measure(e.label, e.kind === 'me') + 22;
+      const flip = ex + w > W - 4;
+      const a = flip ? ex - w : ex, b = flip ? ex : ex + w;
+      let lane = lanes.findIndex(end => end < a - 6);
+      if (lane < 0) { lane = lanes.length; lanes.push(0); }
+      lanes[lane] = b;
+      const pos = flip ? `right:${W - ex}px` : `left:${ex}px`;
+      evHtml += `<div class="ev ${e.kind === 'me' ? 'me' : ''} ${flip ? 'flip' : ''}" tabindex="0" data-ev="${i}" style="${pos};top:${10 + lane * 24}px">${esc(e.label)}</div>`;
+    });
+    const evLane = showEvents ? `<div class="lane events" style="height:${16 + lanes.length * 24}px"><div class="corner">Events</div><div class="plot" style="width:${W}px">${evHtml}</div></div>` : '';
+
+    // rows
+    let rows = '';
+    for (const p of P) {
+      const x0 = x(t(p.first)), x1 = x(t(p.last) + DAY);
+      const bw = Math.max(x1 - x0, 12), bx = x1 - x0 < 12 ? x0 - 2 : x0;
+      const ww = Math.max(7 * k - 1.5, 3);
+      let wks = '';
+      for (const [d, n] of p.weeks) {
+        const wx = Math.min(Math.max(x(t(d)), bx + 3), bx + bw - 3 - ww);
+        wks += `<i class="wk" data-w="${d}" data-n="${n}" style="left:${wx}px;width:${ww}px;opacity:${wkAlpha(n)}"></i>`;
+      }
+      const out = t(p.last) + DAY < r0 || t(p.first) > r1;
+      rows += `<div class="row${out ? ' out' : ''}" data-id="${p.id}" data-cat="${p.cat}" tabindex="0" role="button" style="--c:${color(p.cat)}" aria-label="${esc(p.title)}: ${fmtShort(p.first)} to ${fmtShort(p.last)}, ${p.commits} commits">
+        <div class="lab"><span class="sw" style="background:${color(p.cat)}"></span><span class="nm">${esc(p.title)}</span><span class="cm">${p.commits}</span></div>
+        <div class="trk" style="width:${W}px"><div class="bar" style="left:${bx}px;width:${bw}px"></div>${wks}</div>
+      </div>`;
+    }
+
+    // background: alternating year bands, event hairlines, today
+    let bg = '';
+    for (let y = 2022; y <= 2026; y += 2) {
+      const a = x(Math.max(START, Date.UTC(y, 0, 1))), b = x(Math.min(END, Date.UTC(y + 1, 0, 1)));
+      bg += `<div class="band" style="left:${a}px;width:${b - a}px"></div>`;
+    }
+    if (showEvents) E.forEach((e, i) => { bg += `<div class="vline ${e.kind === 'me' ? 'me' : ''}" data-ev="${i}" style="left:${x(t(e.date))}px"></div>`; });
+    bg += `<div class="vline today" style="left:${x(TODAY)}px"></div>`;
+
+    inner.innerHTML =
+      `<div class="lane axis"><div class="corner">Project</div><div class="plot" style="width:${W}px">${ticks}</div></div>` + evLane +
+      `<div class="rows"><div class="bands" style="width:${W}px">${bg}</div>${rows}</div>`;
+    applyFilter();
+  }
+
+  function setView(v) {
+    view = v;
+    years.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(String(b.dataset.y) === String(v))));
+    render();
+    // "All" on a narrow screen opens at the busy recent end; a year opens at its start
+    chart.scrollLeft = v === 'all' ? chart.scrollWidth : x(rangeOf(v)[0]);
+  }
+  let rw; addEventListener('resize', () => { clearTimeout(rw); rw = setTimeout(() => setView(view), 120); });
+
+  // ── tooltip
+  const tip = document.getElementById('tip');
+  const byId = Object.fromEntries(P.map(p => [p.id, p]));
+  const clearHl = () => inner.querySelectorAll('.vline.hl').forEach(l => l.classList.remove('hl'));
+  function showTip(html, ev) {
+    tip.innerHTML = html; tip.classList.add('on');
+    const r = tip.getBoundingClientRect();
+    let left = ev.clientX + 16, top = ev.clientY + 18;
+    if (left + r.width > innerWidth - 8) left = ev.clientX - r.width - 16;
+    if (top + r.height > innerHeight - 8) top = ev.clientY - r.height - 14;
+    tip.style.left = Math.max(8, left) + 'px'; tip.style.top = Math.max(8, top) + 'px';
+  }
+  const hideTip = () => { tip.classList.remove('on'); clearHl(); };
+  inner.addEventListener('mousemove', ev => {
+    const evl = ev.target.closest('.ev');
+    if (evl) {
+      const e = E[evl.dataset.ev];
+      clearHl();
+      inner.querySelector(`.vline[data-ev="${evl.dataset.ev}"]`)?.classList.add('hl');
+      return showTip(`<h4>${esc(e.label)}</h4><div class="meta">${evDate(e)}</div><p>${esc(e.note)}</p>`, ev);
+    }
+    const row = ev.target.closest('.row');
+    if (!row) return hideTip();
+    clearHl();
+    const p = byId[row.dataset.id];
+    const wk = ev.target.closest('.wk');
+    const wkline = wk ? `<div class="wkline">Week of ${fmt(wk.dataset.w)}: ${wk.dataset.n} commit${wk.dataset.n === '1' ? '' : 's'}</div>` : '';
+    showTip(`<h4><span class="sw" style="background:${color(p.cat)}"></span>${esc(p.title)}</h4>
+      <div class="meta">${fmt(p.first)} → ${fmt(p.last)} · ${p.commits} commits</div>${wkline}<p>${esc(p.summary)}</p>`, ev);
+  });
+  inner.addEventListener('mouseleave', hideTip);
+  chart.addEventListener('scroll', hideTip, { passive: true });
+  addEventListener('scroll', hideTip, { passive: true });
+
+  // click a row → its write-up
+  const go = row => {
+    const card = document.getElementById('p-' + row.dataset.id);
+    inner.querySelectorAll('.row.sel').forEach(r => r.classList.remove('sel'));
+    row.classList.add('sel');
+    card.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    card.classList.remove('flash'); void card.offsetWidth; card.classList.add('flash');
+    setTimeout(() => card.classList.remove('flash'), 1800);
+  };
+  inner.addEventListener('click', ev => { const r = ev.target.closest('.row'); if (r) go(r); });
+  inner.addEventListener('keydown', ev => { const r = ev.target.closest('.row'); if (r && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); go(r); } });
+
+  // ── write-ups, with events interleaved by date
+  const list = document.getElementById('list');
+  const items = [...P.map(p => ({ d: p.first, p })), ...E.map(e => ({ d: e.date, e }))]
+    .sort((a, b) => a.d.localeCompare(b.d) || (a.e ? -1 : 1));
+  let year = null, html = '';
+  for (const it of items) {
+    const y = it.d.slice(0, 4);
+    if (y !== year) { year = y; html += `<div class="yearmark">${y}</div>`; }
+    if (it.e) {
+      const e = it.e;
+      html += `<div class="evcard ${e.kind === 'me' ? 'me' : ''}"><span class="d">${evDate(e)}</span><span class="t">${esc(e.label)}</span><span class="n">${esc(e.note)}</span></div>`;
+      continue;
+    }
+    const p = it.p;
+    const links = p.links.map(l => l.public
+      ? `<a href="https://github.com/${l.repo}" target="_blank" rel="noopener">${esc(l.repo.split('/')[1])} ↗</a>`
+      : `<span>${esc(l.repo.split('/')[1])} (private)</span>`).join('');
+    const meta = [`${num(p.commits)} commit${p.commits === 1 ? '' : 's'}`, p.lines ? `~${num(p.lines)} lines` : null, ...p.facts].filter(Boolean)
+      .map(s => `<span>${esc(s)}</span>`).join('');
+    html += `<article class="card" id="p-${p.id}" data-cat="${p.cat}" style="--c:${color(p.cat)}">
+      <div class="card-h"><h3>${esc(p.title)}</h3><span class="when">${fmt(p.first)} → ${fmt(p.last)}</span></div>
+      <div class="tags"><span class="tag"><span class="sw" style="background:${color(p.cat)}"></span>${CATNAME[p.cat]}</span>${p.langs.map(l => `<span class="tag">${esc(l)}</span>`).join('')}${p.tags.map(tg => `<span class="tag flag">${esc(tg)}</span>`).join('')}</div>
+      <p class="lead">${esc(p.summary)}</p>
+      <div class="body">${p.details.map(d => `<p>${esc(d)}</p>`).join('')}</div>
+      <div class="learned"><b>What it taught me</b><ul>${p.learned.map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>
+      <div class="card-f">${meta}${links}</div>
+    </article>`;
+  }
+  list.innerHTML = html;
+
+  function applyFilter() {
+    inner.querySelectorAll('.row').forEach(r => r.classList.toggle('hidden', !on[r.dataset.cat]));
+    list.querySelectorAll('.card').forEach(c => c.classList.toggle('hidden', !on[c.dataset.cat]));
+    list.querySelectorAll('.evcard').forEach(c => c.classList.toggle('hidden', !showEvents));
+    list.querySelectorAll('.yearmark').forEach(y => {
+      let n = y.nextElementSibling, any = false;
+      while (n && !n.classList.contains('yearmark')) { if (!n.classList.contains('hidden')) any = true; n = n.nextElementSibling; }
+      y.classList.toggle('hidden', !any);
+    });
+  }
+
+  setView('all');
+})();
+</script>
+</body>
+</html>
